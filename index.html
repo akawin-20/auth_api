@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auth System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #1e293b;
+            padding: 32px;
+            border-radius: 14px;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        h2 { margin-top: 0; text-align: center; }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 14px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+            box-sizing: border-box;
+        }
+        .buttons { display: flex; gap: 10px; }
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-login { background: #3b82f6; color: white; }
+        .btn-reg { background: #10b981; color: white; }
+        #msg {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🔐 Account</h2>
+        <label>Username</label>
+        <input id="username" type="text" placeholder="Enter username">
+
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Enter password">
+
+        <div class="buttons">
+            <button class="btn-login" onclick="sendAuth('/login')">Login</button>
+            <button class="btn-reg" onclick="sendAuth('/register')">Register</button>
+        </div>
+
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        async function sendAuth(endpoint) {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const msg = document.getElementById("msg");
+
+            const res = await fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await res.json();
+            if (res.ok) {
+                msg.style.color = "#4ade80";
+                msg.textContent = "✅ " + data.message;
+            } else {
+                msg.style.color = "#f87171";
+                msg.textContent = "❌ " + (data.detail || "Error");
+            }
+        }
+    </script>
+</body>
+</html>
