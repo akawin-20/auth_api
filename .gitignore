@@ -1,2 +1,11 @@
-__pycache__
+__pycache__/
+*.pyc
+
+# ข้อมูลผู้ใช้
+*.db
 users.json
+
+# virtual environment และค่าลับ
+.venv/
+venv/
+.env
